@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { SysInfoBlock } from 'brewblox-proto/ts';
+import { ResetData, ResetReason, SysInfoBlock } from 'brewblox-proto/ts';
 import { computed } from 'vue';
 import { useBlockWidget } from '@/plugins/spark/composables';
 import {
+  ENUM_LABELS_RESET_DATA,
   ENUM_LABELS_RESET_REASON,
   ENUM_LABELS_SPARK_PLATFORM,
+  PANIC_CODE_LABELS,
 } from '@/plugins/spark/const';
 import { useSparkStore } from '@/plugins/spark/store';
 import {
@@ -24,6 +26,22 @@ const lastBlocks = computed<string>(() =>
 const ready = computed<boolean>(
   () => sparkStore.statusByService(serviceId) != null,
 );
+
+const resetDetail = computed<string | null>(() => {
+  const { resetReason, resetData } = block.value.data;
+  if (!resetData) {
+    return null;
+  }
+  if (resetReason === ResetReason.RESET_REASON_PANIC) {
+    return PANIC_CODE_LABELS[resetData] ?? `Panic code ${resetData}`;
+  }
+  return (
+    ENUM_LABELS_RESET_DATA[resetData as ResetData] ??
+    (resetData >= 0x80
+      ? `Application code 0x${resetData.toString(16).toUpperCase()}`
+      : `Code ${resetData}`)
+  );
+});
 </script>
 
 <template>
@@ -97,6 +115,13 @@ const ready = computed<boolean>(
           class="col-lg-5 col-11"
         >
           {{ ENUM_LABELS_RESET_REASON[block.data.resetReason] }}
+        </LabeledField>
+        <LabeledField
+          v-if="resetDetail"
+          label="Reset detail"
+          class="col-lg-5 col-11"
+        >
+          {{ resetDetail }}
         </LabeledField>
         <LabeledField
           label="IP address"

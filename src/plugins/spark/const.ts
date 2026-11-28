@@ -12,6 +12,7 @@ import {
   FilterChoice,
   LogicResult,
   PwmFrequency,
+  ResetData,
   ResetReason,
   SensorCombiFunc,
   SequenceStoreMode,
@@ -124,6 +125,40 @@ export const ENUM_LABELS_RESET_REASON: EnumLabels<ResetReason> = {
   RESET_REASON_DFU_MODE: 'DFU mode',
   RESET_REASON_USER_REQUESTED: 'Requested by user',
   RESET_REASON_FIRMWARE_UPDATE_ABORTED: 'Firmware update aborted',
+};
+
+export const ENUM_LABELS_RESET_DATA: EnumLabels<ResetData> = {
+  [ResetData.NOT_SPECIFIED]: 'Not specified',
+  [ResetData.WATCHDOG]: 'Application watchdog',
+  [ResetData.CBOX_RESET]: 'Reset command',
+  [ResetData.CBOX_FACTORY_RESET]: 'Factory reset command',
+  [ResetData.FIRMWARE_UPDATE_FAILED]: 'Firmware update failed',
+  [ResetData.LISTENING_MODE_EXIT]: 'Listening mode ended',
+  [ResetData.FIRMWARE_UPDATE_SUCCESS]: 'Firmware updated',
+  [ResetData.OUT_OF_MEMORY]: 'Out of memory',
+  [ResetData.FIRMWARE_UPDATE_TCP_SERVER_FAILED]:
+    'Firmware update server failed',
+  [ResetData.PROVISIONING_REQUESTED]: 'Provisioning requested',
+  [ResetData.PROVISIONING_DONE]: 'Provisioning done',
+  [ResetData.PROVISIONING_FAILED]: 'Provisioning failed',
+};
+
+// Device OS's services/inc/panic_codes.h
+export const PANIC_CODE_LABELS: Record<number, string> = {
+  1: 'Hard fault',
+  2: 'NMI fault',
+  3: 'Memory management fault',
+  4: 'Bus fault',
+  5: 'Usage fault',
+  6: 'Invalid length',
+  7: 'Exit',
+  8: 'Out of heap',
+  9: 'SPI overrun',
+  10: 'Assertion failure',
+  11: 'Invalid case',
+  12: 'Pure virtual call',
+  13: 'Stack overflow',
+  14: 'Heap error',
 };
 
 export const ENUM_LABELS_DIGITAL_STATE: EnumLabels<DigitalState> = {
