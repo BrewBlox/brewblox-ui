@@ -46,6 +46,7 @@ const plugin: Plugin = {
         memoryFreeLowest: 0,
         mainTaskStackFreeLowest: 0,
         resetReason: ResetReason.RESET_REASON_UNKNOWN,
+        resetData: 0,
       }),
       analyze: () => 'Active',
     };
